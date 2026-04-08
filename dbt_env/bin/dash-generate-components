@@ -1,8 +1,0 @@
-#!/bin/sh
-'''exec' "/Users/shreyasdoggalli/project files/procurement_intelligence/dbt_env/bin/python" "$0" "$@"
-' '''
-import sys
-from dash.development.component_generator import cli
-if __name__ == '__main__':
-    sys.argv[0] = sys.argv[0].removesuffix('.exe')
-    sys.exit(cli())
