@@ -1,0 +1,52 @@
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ──────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Environment Variables ─────────────────────────
+.env
+
+# ── Data (too large for git) ─────────────────────
+data/raw/
+data/processed/
+
+# ── Jupyter ───────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── IDE ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Airflow ───────────────────────────────────────
+airflow/logs/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/webserver_config.py
+
+# ── AI / ML Models ────────────────────────────────
+models/
+*.pt
+*.h5
+*.pb
+*.keras
+*.onnx
+logs/
+
+# ── OS ────────────────────────────────────────────
+.DS_Store
+Thumbs.db

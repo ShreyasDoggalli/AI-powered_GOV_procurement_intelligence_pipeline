@@ -1,0 +1,57 @@
+# ============================================================================
+# docker-compose.yml — Government Procurement Intelligence Pipeline
+# ============================================================================
+# Usage:
+#   docker compose up -d                                  # Start everything
+#   docker compose logs -f pipeline                       # Watch pipeline logs
+#   docker compose run pipeline python main.py --step ingest   # Run one step
+#   docker compose run pipeline pytest tests/ -v          # Run tests
+#   docker compose exec postgres psql -U postgres -d procurement_db  # SQL shell
+#   docker compose down                                   # Stop everything
+# ============================================================================
+
+services:
+
+  # ── PostgreSQL Database ──────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: procurement_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Shreyas@2000
+      POSTGRES_DB: procurement_db
+    ports:
+      - "5432:5432" # Expose to host for local tools (pgAdmin, DBeaver)
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persist data across restarts
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d procurement_db" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── ETL Pipeline ─────────────────────────────────────────────────────────
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: procurement_pipeline
+    depends_on:
+      postgres:
+        condition: service_healthy # Wait for DB to be ready
+    environment:
+      # Override DB_HOST to point to the postgres container (not localhost)
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: Shreyas@2000
+      DB_NAME: procurement_db
+    volumes:
+      - ./data:/app/data # Mount data dir so output is visible on host
+    command: [ "python", "main.py" ] # Run full pipeline (ingest → transform → anomaly → load)
+
+# ── Named Volumes ────────────────────────────────────────────────────────────
+volumes:
+  pgdata:
+    driver: local

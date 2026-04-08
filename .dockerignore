@@ -1,0 +1,47 @@
+# ── Virtual Environments ──────────────────────────
+dbt_env/
+gov/
+venv/
+.venv/
+env/
+
+# ── Data (rebuilt by pipeline) ───────────────────
+data/raw/
+data/processed/
+
+# ── Python cache ─────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ── Git ──────────────────────────────────────────
+.git/
+.gitignore
+
+# ── IDE ──────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Jupyter ──────────────────────────────────────
+.ipynb_checkpoints/
+notebooks/
+
+# ── Airflow local files ──────────────────────────
+airflow/logs/
+airflow/airflow.db
+
+# ── OS files ─────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Docker files ─────────────────────────────────
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ── Tests cache ──────────────────────────────────
+.pytest_cache/
+
+# ── Docs / Misc ──────────────────────────────────
+README.md
+*.md
