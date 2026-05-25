@@ -13,6 +13,8 @@ venv/
 .venv/
 env/
 ENV/
+gov/            # local venv (Python virtual environment)
+dbt_env/        # dbt virtual environment
 
 # ── Environment Variables ─────────────────────────
 .env
