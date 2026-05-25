@@ -15,12 +15,6 @@
 
 ### *Detecting corruption, anomalies, and procurement risk at scale using Deep Learning and Generative AI*
 
-<br/>
-
-> **Masters-level Portfolio Project** — Data Engineering · MLOps · LLM/GenAI · Government Open Data
-
-<br/>
-
 </div>
 
 ---
